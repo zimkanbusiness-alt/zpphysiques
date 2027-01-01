@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New Year Lock In | ZP Physiques</title>
-<meta name="description" content="New Year Lock In: 1 month free on 1:1 coaching. Offer closes January 1.">
+<meta name="description" content="New Year Lock In: 1 month free on 1:1 coaching. Offer closes Monday January 4 at 00:00.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,900&family=Inter:wght@400;600&family=Outfit:wght@700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -24,7 +24,11 @@ header video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;o
 header:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0e0e0e 8%,rgba(14,14,14,.6) 55%,rgba(14,14,14,.15))}
 header .w{position:relative;z-index:1;width:100%;padding-bottom:48px}
 .brand{font:900 18px Outfit,sans-serif;letter-spacing:.12em;margin-bottom:10px}
-.pill{display:inline-block;border:1px solid #9B5DE5;background:rgba(14,14,14,.7);border-radius:99px;padding:6px 18px;font-weight:600;margin:16px 0}
+.pill{display:block;width:fit-content;margin:18px auto;background:#9B5DE5;border-radius:10px;padding:8px 24px;font:900 italic clamp(34px,10vw,52px)/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;box-shadow:0 0 28px rgba(155,93,229,.65)}
+#count{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;max-width:420px;margin:0 auto}
+#count small{width:100%;font:900 18px Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+#count span{flex:1;background:rgba(14,14,14,.85);border:2px solid #9B5DE5;border-radius:10px;padding:8px 0;font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.15em;text-transform:uppercase}
+#count b{display:block;font:900 italic 44px/1.05 'Barlow Condensed',sans-serif;color:#B98CF5}
 .offer{font:900 clamp(30px,8vw,48px) Outfit,sans-serif;margin-top:14px;text-transform:uppercase}
 .btn{display:block;max-width:420px;margin:22px auto 10px;background:#fff;color:#000;text-align:center;text-decoration:none;font:900 15px Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:19px;border-radius:4px}
 .note{font-size:13px;text-align:center;color:rgba(255,255,255,.7)}
@@ -45,7 +49,7 @@ footer{text-align:center;padding:40px 22px;font:900 clamp(40px,11vw,96px) Outfit
 </style>
 </head>
 <body>
-<div class="bar" id="bar">1 month free · 4 spots left · closes January 1</div>
+<div class="bar" id="bar">1 month free · 2 spots left · ends Sunday night</div>
 
 <header>
   <video autoplay muted loop playsinline><source src="../hero.mp4" type="video/mp4"></video>
@@ -53,8 +57,8 @@ footer{text-align:center;padding:40px 22px;font:900 clamp(40px,11vw,96px) Outfit
     <div class="brand">ZP PHYSIQUES</div>
     <h1>New Year<br><span class="p">Lock In.</span></h1>
     <div class="offer">Get 1 month free</div>
-    <div class="pill">Only 4 spots left</div>
-    <p id="count" class="note"></p>
+    <div class="pill">Only 2 spots left</div>
+    <div id="count"></div>
     <a class="btn cta" href="https://form.typeform.com/to/cNzhU1VR" target="_blank" rel="noopener">Lock in my spot</a>
     <p class="note">Free application and free call</p>
   </div>
@@ -94,7 +98,7 @@ footer{text-align:center;padding:40px 22px;font:900 clamp(40px,11vw,96px) Outfit
 <section><div class="w">
   <h2>Questions</h2>
   <details><summary>Does applying commit me?</summary><p>No. The application and the call are free.</p></details>
-  <details><summary>When does the offer close?</summary><p>January 1, or when the 4 spots are filled.</p></details>
+  <details><summary>When does the offer close?</summary><p>Monday January 4 at 00:00 (Sunday midnight), or when the 2 spots are filled.</p></details>
   <details><summary>Who is it for?</summary><p>Men who want to lose fat and build visible muscle.</p></details>
 </div></section>
 
@@ -107,7 +111,7 @@ footer{text-align:center;padding:40px 22px;font:900 clamp(40px,11vw,96px) Outfit
 
 <script>
 (function(){
-  var end = new Date(2027,0,1,23,59,59);
+  var end = new Date(2027,0,4,0,0,0);
   function tick(){
     var s = Math.floor((end - new Date())/1000);
     var c = document.getElementById('count');
@@ -118,7 +122,7 @@ footer{text-align:center;padding:40px 22px;font:900 clamp(40px,11vw,96px) Outfit
       document.querySelectorAll('.cta').forEach(function(e){e.textContent = 'Apply for coaching'});
       return;
     }
-    c.textContent = 'Closes in ' + Math.floor(s/86400) + 'd ' + Math.floor(s%86400/3600) + 'h ' + Math.floor(s%3600/60) + 'm ' + (s%60) + 's';
+    c.innerHTML = '<small>Offer closes in</small>' + [[Math.floor(s/86400),'days'],[Math.floor(s%86400/3600),'hours'],[Math.floor(s%3600/60),'min'],[s%60,'sec']].map(function(x){return '<span><b>' + x[0] + '</b>' + x[1] + '</span>'}).join('');
     setTimeout(tick,1000);
   }
   tick();
